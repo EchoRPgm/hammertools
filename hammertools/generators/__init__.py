@@ -40,4 +40,4 @@ def ordered(groups) -> list:
     return sorted(groups, key=lambda g: g.classname in LATE)
 
 
-from hammertools.generators import arch, cubemaps, door, elevator, fence, foliage, ladder, lights, pipe, railing, rope, spawnroom, stairs, stairs_curve, terrain, zone  # noqa: E402,F401  (registram ht_*)
+from hammertools.generators import arch, cubemaps, door, elevator, fence, foliage, ladder, lights, pipe, railing, roomlight, rope, spawnroom, stairs, stairs_curve, terrain, zone  # noqa: E402,F401  (registram ht_*)

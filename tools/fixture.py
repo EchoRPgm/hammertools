@@ -72,6 +72,8 @@ def build():
     v.create_ent("ht_door", origin="-1016 1216 0", targetname="porta1", angles="0 0 0", auto_open="1", frame_depth="16", material_frame=mat("porta1"))
     v.create_ent("ht_lights", origin="-512 -256 560", targetname="luzes1", spacing="192", with_prop="1")
     v.create_ent("ht_lights_end", origin="512 -256 560", targetname="luzes1")
+    v.create_ent("ht_roomlight", origin="-448 192 0", targetname="luzamb1", spacing="192")
+    v.create_ent("ht_roomlight_end", origin="-64 576 0", targetname="luzamb1")
     v.create_ent("ht_elevator", origin="1024 1024 0", targetname="elev1", angles="0 0 0", width="128", depth="128", material=mat("elev1"))
     v.create_ent("ht_elevator_end", origin="1024 1024 256", targetname="elev1")
     box(v, (1096, 960, 248), (1400, 1088, 264))  # patamar de chegada ao lado (+X): piso em rise(256) + espessura(8)

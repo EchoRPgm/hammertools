@@ -42,6 +42,7 @@ Legenda: ✅ pronto e verificado na VM · 🔧 implementado, em validação · �
 | ⏸️ | `ht_cubemaps` + `ht build --cubemaps` | Grade de `env_cubemap` por retângulo, ou automático: um sob cada luz (sem repetir vizinhos a <128u) |
 | ✅ | `ht_zone` + `_end` | Volume por retângulo+altura: playerclip, npcclip, clip, block_los, invisible ou `func_nav_blocker` |
 | 🔧 | `ht_foliage` + `_node` + `_end` | Folhagem em área: retângulo (ou polígono com `_node`) → `prop_static` por Poisson disc (espaçamento mínimo, densidade, máximo), até 6 modelos com peso, cada um apoiado por raio vertical no primeiro brush de mundo/`func_detail`/displacement (ponto que nasce dentro de parede/prédio fica de fora; marquise com vão livre não). Filtros de inclinação, textura (só/nunca) e props existentes; giro, tombo e alinhamento ao chão; skin, colisão, sombra e fade. Determinístico por seed+targetname; roda depois dos outros geradores (`LATE`) pra apoiar em terreno/escada gerados |
+| 🔧 | `ht_roomlight` + `_end` | Luz de ambiente por área (cantos opostos no chão): grade automática — quanto maior a área, mais pontos. Cada ponto acha o teto por raio vertical (`func_detail` vale; `tools/` não) e recebe luminária `prop_static` + `light_spot` reto pra baixo (~70% da força) + `light` omni de preenchimento (~30%); sem teto, fica a `height` do piso. Força automática pela altura (atenuação quadrática, travas 60..800), cone automático cobrindo ~1,5× o espaçamento; tudo overrideável no marcador |
 
 ### Fase 3 — Lint e manutenção (`ht lint`, sem marcadores)
 | | Item |

@@ -225,6 +225,32 @@
 [
 ]
 
+// ---------------------------------------------------------------- luz de ambiente (área)
+@PointClass base(Targetname) iconsprite("editor/info_target.vmt") color(255 128 0) size(-8 -8 -8, 8 8 8) line(255 128 0, targetname, targetname) = ht_roomlight :
+	"LUZ DE AMBIENTE num retângulo: um canto no chão, ht_roomlight_end no canto oposto, mesmo targetname. " +
+	"Gera uma grade de luminárias (quanto maior a área, mais pontos); cada ponto acha o teto por raio e recebe " +
+	"prop_static + light_spot reto pra baixo (~70% da força) + light omni de preenchimento (~30%). " +
+	"O brilho é automático pela altura do teto (atenuação quadrática): claro sem exagerar. Sem teto achado, a luz fica a Altura acima do piso."
+[
+	spacing(float) : "Espaçamento da grade" : "192" : "Distância-alvo entre pontos; a grade cobre a área toda."
+	height(float) : "Altura (sem teto)" : "128" : "Quando o raio não acha teto, a luz fica a esta altura acima do piso."
+	height_max(float) : "Busca de teto" : "1024" : "Até que altura procurar teto acima de cada ponto."
+	brightness(string) : "Força total (vazio = automática)" : "" : "R G B I ou só I. Vazio: calculada pela altura e dividida 70% spot / 30% omni."
+	color(string) : "Cor (força automática)" : "255 244 220" : "R G B."
+	cone(float) : "Cone da spot (0 = automático)" : "0" : "Automático cobre ~1,5x o espaçamento no piso."
+	with_prop(choices) : "Com luminária (prop_static)" : 1 : "" = [ 0 : "Não" 1 : "Sim" ]
+	model(studio) : "Modelo da luminária" : "models/props_c17/light_cagelight01_on.mdl" : ""
+	yaw(float) : "Yaw da luminária" : "0" : ""
+	prop_z(float) : "Deslocamento Z da luminária" : "0" : "Relativo ao teto achado (ou à altura sem teto)."
+	light_z(float) : "Deslocamento Z das luzes" : "-8" : "Abaixo do teto."
+	max_count(integer) : "Máximo de pontos" : 64 : "Trava de segurança pra área grande demais."
+]
+
+@PointClass base(Targetname) iconsprite("editor/info_target.vmt") color(255 200 0) size(-8 -8 -8, 8 8 8) = ht_roomlight_end :
+	"CANTO OPOSTO do ht_roomlight (no chão). Mesmo targetname."
+[
+]
+
 // ---------------------------------------------------------------- elevador
 @PointClass base(Targetname, Angles) iconsprite("editor/info_target.vmt") color(255 128 0) size(-8 -8 -8, 8 8 8) line(255 128 0, targetname, targetname) = ht_elevator :
 	"ELEVADOR, andar de baixo: centro da plataforma, nível do piso. ht_elevator_end no andar de cima (mesma XY), mesmo targetname. " +

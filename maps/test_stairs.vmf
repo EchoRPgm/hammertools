@@ -1376,6 +1376,35 @@ entity
 entity
 {
 	"id" "35"
+	"classname" "ht_roomlight"
+	"origin" "-448 192 0"
+	"spacing" "192"
+	"targetname" "luzamb1"
+	editor
+	{
+		"color" "255 255 255"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 35]"
+	}
+}
+entity
+{
+	"id" "36"
+	"classname" "ht_roomlight_end"
+	"origin" "-64 576 0"
+	"targetname" "luzamb1"
+	editor
+	{
+		"color" "255 255 255"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 36]"
+	}
+}
+entity
+{
+	"id" "37"
 	"angles" "0 0 0"
 	"classname" "ht_elevator"
 	"depth" "128"
@@ -1388,46 +1417,15 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 35]"
-	}
-}
-entity
-{
-	"id" "36"
-	"classname" "ht_elevator_end"
-	"origin" "1024 1024 256"
-	"targetname" "elev1"
-	editor
-	{
-		"color" "255 255 255"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 36]"
-	}
-}
-entity
-{
-	"id" "37"
-	"angles" "0 45 0"
-	"classname" "ht_spawnroom"
-	"margin" "32"
-	"origin" "-1408 -1408 0"
-	"spacing" "64"
-	"targetname" "spawn1"
-	editor
-	{
-		"color" "255 255 255"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
 		"logicalpos" "[0 37]"
 	}
 }
 entity
 {
 	"id" "38"
-	"classname" "ht_spawnroom_end"
-	"origin" "-1152 -1216 0"
-	"targetname" "spawn1"
+	"classname" "ht_elevator_end"
+	"origin" "1024 1024 256"
+	"targetname" "elev1"
 	editor
 	{
 		"color" "255 255 255"
@@ -1439,10 +1437,12 @@ entity
 entity
 {
 	"id" "39"
-	"classname" "ht_rope"
-	"origin" "-1400 800 400"
-	"slack" "40"
-	"targetname" "cabo1"
+	"angles" "0 45 0"
+	"classname" "ht_spawnroom"
+	"margin" "32"
+	"origin" "-1408 -1408 0"
+	"spacing" "64"
+	"targetname" "spawn1"
 	editor
 	{
 		"color" "255 255 255"
@@ -1454,10 +1454,9 @@ entity
 entity
 {
 	"id" "40"
-	"classname" "ht_rope_node"
-	"order" "1"
-	"origin" "-900 1000 440"
-	"targetname" "cabo1"
+	"classname" "ht_spawnroom_end"
+	"origin" "-1152 -1216 0"
+	"targetname" "spawn1"
 	editor
 	{
 		"color" "255 255 255"
@@ -1469,8 +1468,9 @@ entity
 entity
 {
 	"id" "41"
-	"classname" "ht_rope_end"
-	"origin" "-400 1300 400"
+	"classname" "ht_rope"
+	"origin" "-1400 800 400"
+	"slack" "40"
 	"targetname" "cabo1"
 	editor
 	{
@@ -1483,6 +1483,35 @@ entity
 entity
 {
 	"id" "42"
+	"classname" "ht_rope_node"
+	"order" "1"
+	"origin" "-900 1000 440"
+	"targetname" "cabo1"
+	editor
+	{
+		"color" "255 255 255"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 42]"
+	}
+}
+entity
+{
+	"id" "43"
+	"classname" "ht_rope_end"
+	"origin" "-400 1300 400"
+	"targetname" "cabo1"
+	editor
+	{
+		"color" "255 255 255"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 43]"
+	}
+}
+entity
+{
+	"id" "44"
 	"classname" "ht_rope"
 	"curve_radius" "384"
 	"kind" "rail"
@@ -1498,12 +1527,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 42]"
+		"logicalpos" "[0 44]"
 	}
 }
 entity
 {
-	"id" "43"
+	"id" "45"
 	"arrive_sound" "ambient/alarms/train_horn2.wav"
 	"classname" "ht_rope_node"
 	"order" "1"
@@ -1520,12 +1549,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 43]"
+		"logicalpos" "[0 45]"
 	}
 }
 entity
 {
-	"id" "44"
+	"id" "46"
 	"classname" "ht_rope_node"
 	"order" "2"
 	"origin" "1400 1300 300"
@@ -1535,12 +1564,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 44]"
+		"logicalpos" "[0 46]"
 	}
 }
 entity
 {
-	"id" "45"
+	"id" "47"
 	"classname" "ht_rope_end"
 	"origin" "-1400 1300 300"
 	"targetname" "trilho1"
@@ -1549,12 +1578,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 45]"
+		"logicalpos" "[0 47]"
 	}
 }
 entity
 {
-	"id" "46"
+	"id" "48"
 	"amplitude" "48"
 	"classname" "ht_terrain"
 	"material" "dev/graygrid"
@@ -1568,12 +1597,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 46]"
+		"logicalpos" "[0 48]"
 	}
 }
 entity
 {
-	"id" "47"
+	"id" "49"
 	"classname" "ht_terrain_end"
 	"origin" "1536 -1024 0"
 	"targetname" "terreno1"
@@ -1582,12 +1611,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 47]"
+		"logicalpos" "[0 49]"
 	}
 }
 entity
 {
-	"id" "48"
+	"id" "50"
 	"classname" "ht_foliage"
 	"model1" "models/props_foliage/shrub_01a.mdl"
 	"origin" "1056 -1504 0"
@@ -1601,12 +1630,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 48]"
+		"logicalpos" "[0 50]"
 	}
 }
 entity
 {
-	"id" "49"
+	"id" "51"
 	"classname" "ht_foliage_end"
 	"origin" "1504 -1056 0"
 	"targetname" "folhagem1"
@@ -1615,12 +1644,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 49]"
+		"logicalpos" "[0 51]"
 	}
 }
 entity
 {
-	"id" "50"
+	"id" "52"
 	"classname" "ht_zone"
 	"height" "96"
 	"kind" "block_los"
@@ -1631,12 +1660,12 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 50]"
+		"logicalpos" "[0 52]"
 	}
 }
 entity
 {
-	"id" "51"
+	"id" "53"
 	"classname" "ht_zone_end"
 	"origin" "-640 -960 0"
 	"targetname" "zona1"
@@ -1645,7 +1674,7 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 51]"
+		"logicalpos" "[0 53]"
 	}
 }
 cameras

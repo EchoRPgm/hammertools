@@ -92,6 +92,9 @@ def build():
     v.create_ent("ht_rope_end", origin="-1400 1300 300", targetname="trilho1")
     v.create_ent("ht_terrain", origin="1024 -1536 0", targetname="terreno1", tile="512", power="3", amplitude="48", thickness="16", material=mat("terreno1"))
     v.create_ent("ht_terrain_end", origin="1536 -1024 0", targetname="terreno1")               # canto +X/-Y da sala, 512x512
+    v.create_ent("ht_foliage", origin="1056 -1504 0", targetname="folhagem1", model1="models/props_foliage/shrub_01a.mdl",
+                 spacing="64", tilt="5", solid="0", ray_up="128")                               # em cima do terreno1 (roda depois dele)
+    v.create_ent("ht_foliage_end", origin="1504 -1056 0", targetname="folhagem1")
     # ht_cubemaps desativado na fixture (2026-09-27): reflexos não ficaram bons; gerador segue no pacote
     v.create_ent("ht_zone", origin="-960 -1024 0", targetname="zona1", kind="block_los", height="96")  # atrás do duto
     v.create_ent("ht_zone_end", origin="-640 -960 0", targetname="zona1")

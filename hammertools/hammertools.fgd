@@ -372,3 +372,55 @@
 	"Canto OPOSTO da zona. Mesmo targetname."
 [
 ]
+
+// ---------------------------------------------------------------- folhagem / scatter
+@PointClass base(Targetname) iconsprite("editor/info_target.vmt") color(80 200 80) size(-8 -8 -8, 8 8 8) line(80 200 80, targetname, targetname) = ht_foliage :
+	"FOLHAGEM em área: um canto do retângulo (no nível do chão); ht_foliage_end no canto oposto, mesmo targetname. " +
+	"Pra área irregular, ponha ht_foliage_node (Ordem 1, 2, 3...) nos vértices: o polígono é início -> nodes -> fim. " +
+	"Espalha prop_static sem grade (distância mínima = Espaçamento), cada um apoiado no chão abaixo (brush, func_detail ou displacement). " +
+	"Sempre o mesmo resultado pra mesma seed; mude a seed pra outro sorteio."
+[
+	model1(studio) : "Modelo 1" : "models/props_foliage/shrub_01a.mdl" : "Sorteado entre os modelos preenchidos, pelo peso."
+	weight1(float) : "Peso do modelo 1" : "1" : "Peso 3 sai 3x mais que peso 1. 0 = desligado."
+	model2(studio) : "Modelo 2" : "" : ""
+	weight2(float) : "Peso do modelo 2" : "1" : ""
+	model3(studio) : "Modelo 3" : "" : ""
+	weight3(float) : "Peso do modelo 3" : "1" : ""
+	model4(studio) : "Modelo 4" : "" : ""
+	weight4(float) : "Peso do modelo 4" : "1" : ""
+	model5(studio) : "Modelo 5" : "" : ""
+	weight5(float) : "Peso do modelo 5" : "1" : ""
+	model6(studio) : "Modelo 6" : "" : ""
+	weight6(float) : "Peso do modelo 6" : "1" : ""
+	spacing(float) : "Espaçamento" : "64" : "Distância mínima entre dois props. Menor = mais denso."
+	density(float) : "Densidade (%)" : "100" : "Fração dos pontos que recebe prop (100 = todos, 50 = metade, falhado)."
+	max_count(integer) : "Máximo de props" : 0 : "0 = sem limite."
+	seed(integer) : "Seed" : 1 : "Outro número = outro sorteio, mesmos parâmetros."
+	random_yaw(choices) : "Giro aleatório" : 1 : "" = [ 0 : "Não (usa o Yaw fixo)" 1 : "Sim" ]
+	yaw(float) : "Yaw fixo" : "0" : "Só com giro aleatório desligado."
+	tilt(float) : "Inclinação aleatória (graus)" : "0" : "Tomba cada prop até esse ângulo pra um lado qualquer. 3-8 deixa árvores menos certinhas."
+	align(float) : "Seguir o chão (0-1)" : "0" : "0 = sempre em pé (árvores). 1 = deita na inclinação do chão (grama, pedras)."
+	z_offset(float) : "Deslocamento Z" : "0" : "Negativo enterra a base (esconde a borda do modelo em chão inclinado)."
+	max_slope(float) : "Inclinação máxima do chão" : "35" : "Graus. Chão mais inclinado que isso fica sem prop."
+	materials(string) : "Só nas texturas" : "" : "Partes do nome separadas por ; (ex: grass;dirt). Vazio = qualquer textura."
+	exclude_materials(string) : "Nunca nas texturas" : "" : "Partes do nome separadas por ; (ex: concrete;asphalt;road)."
+	avoid_props(choices) : "Desviar de props existentes" : 1 : "Não põe prop perto de outro prop do mapa (inclusive de outro ht_foliage)." = [ 0 : "Não" 1 : "Sim" ]
+	ray_up(float) : "Procurar chão acima" : "128" : "O chão é procurado de (marcador + isto) pra baixo. Ponto que começa dentro de parede/prédio fica sem prop; laje ou marquise mais baixa que isso vira chão: diminua."
+	ray_down(float) : "Procurar chão abaixo" : "1024" : ""
+	skin_max(integer) : "Skin máxima" : 0 : "Sorteia skin de 0 até este número (se o modelo tiver)."
+	solid(choices) : "Colisão" : "6" : "" = [ "0" : "Sem colisão (grama, arbustos)" "6" : "VPhysics (árvores)" ]
+	shadows(choices) : "Sombra" : 1 : "" = [ 0 : "Sem sombra (mais leve)" 1 : "Projeta sombra" ]
+	fade_min(float) : "Fade início" : "-1" : "Distância em que o prop começa a sumir. -1 = nunca some."
+	fade_max(float) : "Fade fim" : "0" : "Distância em que some de vez. Ex: 1500 e 2000 pra grama em área grande."
+]
+
+@PointClass base(Targetname) iconsprite("editor/info_target.vmt") color(140 230 140) size(-8 -8 -8, 8 8 8) = ht_foliage_node :
+	"Vértice intermediário da área de folhagem. Mesmo targetname do ht_foliage; a Ordem define a sequência do contorno."
+[
+	order(integer) : "Ordem" : 1 : "Posição no contorno (1, 2, 3...)."
+]
+
+@PointClass base(Targetname) iconsprite("editor/info_target.vmt") color(140 230 140) size(-8 -8 -8, 8 8 8) = ht_foliage_end :
+	"Canto OPOSTO da área de folhagem (ou último vértice do contorno). Mesmo targetname."
+[
+]

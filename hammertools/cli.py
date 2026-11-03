@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from hammertools.core import vmf as vmfio
-from hammertools.generators import REGISTRY, SINGLE
+from hammertools.generators import REGISTRY, SINGLE, ordered
 
 
 def cmd_list(args) -> int:
@@ -33,7 +33,7 @@ def build(src: Path, out: Path, game: str | None = None, cubemaps: bool = False,
     groups = vmfio.group_markers(vmfio.markers(v))
     warnings: list[str] = []
     n_solids = 0
-    for g in groups.values():
+    for g in ordered(groups.values()):
         gen = REGISTRY.get(g.classname)
         if gen is None:
             warnings.append(f"{g.classname}: sem gerador registrado")
@@ -65,7 +65,7 @@ def preview(src: Path, game: str | None = None) -> tuple[int, int, list[str]]:
     groups = vmfio.group_markers(vmfio.markers(v))
     warnings: list[str] = []
     n_solids = 0
-    for g in groups.values():
+    for g in ordered(groups.values()):
         gen = REGISTRY.get(g.classname)
         if gen is None:
             warnings.append(f"{g.classname}: sem gerador registrado")

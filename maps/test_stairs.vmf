@@ -1588,11 +1588,14 @@ entity
 entity
 {
 	"id" "48"
-	"classname" "ht_zone"
-	"height" "96"
-	"kind" "block_los"
-	"origin" "-960 -1024 0"
-	"targetname" "zona1"
+	"classname" "ht_foliage"
+	"model1" "models/props_foliage/shrub_01a.mdl"
+	"origin" "1056 -1504 0"
+	"ray_up" "128"
+	"solid" "0"
+	"spacing" "64"
+	"targetname" "folhagem1"
+	"tilt" "5"
 	editor
 	{
 		"color" "255 255 255"
@@ -1604,6 +1607,36 @@ entity
 entity
 {
 	"id" "49"
+	"classname" "ht_foliage_end"
+	"origin" "1504 -1056 0"
+	"targetname" "folhagem1"
+	editor
+	{
+		"color" "255 255 255"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 49]"
+	}
+}
+entity
+{
+	"id" "50"
+	"classname" "ht_zone"
+	"height" "96"
+	"kind" "block_los"
+	"origin" "-960 -1024 0"
+	"targetname" "zona1"
+	editor
+	{
+		"color" "255 255 255"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 50]"
+	}
+}
+entity
+{
+	"id" "51"
 	"classname" "ht_zone_end"
 	"origin" "-640 -960 0"
 	"targetname" "zona1"
@@ -1612,7 +1645,7 @@ entity
 		"color" "255 255 255"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
-		"logicalpos" "[0 49]"
+		"logicalpos" "[0 51]"
 	}
 }
 cameras

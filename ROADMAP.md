@@ -41,6 +41,7 @@ Legenda: ✅ pronto e verificado na VM · 🔧 implementado, em validação · �
 | ✅ | `ht_spawnroom` + `_end` | Spawn room por retângulo: grade de `info_player_start` (GMod) ou `info_player_teamspawn` + `func_respawnroom` + `func_regenerate` (TF2) |
 | ⏸️ | `ht_cubemaps` + `ht build --cubemaps` | Grade de `env_cubemap` por retângulo, ou automático: um sob cada luz (sem repetir vizinhos a <128u) |
 | ✅ | `ht_zone` + `_end` | Volume por retângulo+altura: playerclip, npcclip, clip, block_los, invisible ou `func_nav_blocker` |
+| 🔧 | `ht_foliage` + `_node` + `_end` | Folhagem em área: retângulo (ou polígono com `_node`) → `prop_static` por Poisson disc (espaçamento mínimo, densidade, máximo), até 6 modelos com peso, cada um apoiado por raio vertical no primeiro brush de mundo/`func_detail`/displacement (ponto que nasce dentro de parede/prédio fica de fora; marquise com vão livre não). Filtros de inclinação, textura (só/nunca) e props existentes; giro, tombo e alinhamento ao chão; skin, colisão, sombra e fade. Determinístico por seed+targetname; roda depois dos outros geradores (`LATE`) pra apoiar em terreno/escada gerados |
 
 ### Fase 3 — Lint e manutenção (`ht lint`, sem marcadores)
 | | Item |

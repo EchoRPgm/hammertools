@@ -400,3 +400,17 @@ def test_plug_is_not_painted_with_material_that_does_not_seal():
     _box(v, (104, 0, -64), (112, 128, 2), mat="metal/metal_grate01")
     plug = seal.add_plug(v, Vec(102, 32, -2), Vec(107, 96, 3), "tools/toolsnodraw")
     assert all("grate" not in sd.mat for sd in plug.sides)
+
+
+def test_plug_face_under_hint_brush_is_painted():
+    # rp_surdonoso (delegacia, 535 -6459): parede e piso se tocam só na aresta; a tampa do canto sobe 3u e sai 2u.
+    # O brush de hint/skip que enche a rua não cobre nada: as faces da tampa ali precisam do material do vizinho
+    v = VMF()
+    _box(v, (419, -6398, -376), (439, -5723, -320), mat="concrete/wall")
+    _box(v, (439, -6573, -492), (840, -5246, -376), mat="concrete/floor")
+    _box(v, (439, -6398, -376), (1457, -5246, 304), mat="tools/toolsskip")
+    plug = seal.add_plug(v, Vec(436, -6382, -378), Vec(441, -6185, -373), "tools/toolsnodraw")
+    from hammertools.core import geom
+    mats = {tuple(round(c) for c in geom.outward(sd)[0]): sd.mat for sd in plug.sides}
+    assert mats[(0, 0, 1)] == "concrete/floor"
+    assert mats[(1, 0, 0)] == "concrete/wall"

@@ -41,17 +41,23 @@ def add_plug(v: VMF, lo: Vec, hi: Vec, material: str):
 PAINT_REACH = 8.0   # distância máxima entre a face da tampa e a face vizinha paralela de onde ela copia o material
 PAINT_FAR = 64.0    # segunda tentativa, mais longe (tampa da grade passando o chão em mais de 8u)
 
+_UNSEEN = frozenset("tools/tools" + n for n in (
+    "hint", "skip", "clip", "playerclip", "npcclip", "trigger", "areaportal", "invisible", "invisibleladder", "occluder",
+    "blockbullets", "block_los", "blocklight", "fog", "origin"))
 _paint_index: list = [None, None]     # [vmf, índice]: só o último VMF (id() se repete depois que um VMF morre)
 
 
 def _brush_index(v: VMF) -> list:
-    """(lo, hi, planos pra fora, solid) de cada brush do mundo e de func_detail, menos as tampas; uma vez por VMF
+    """(lo, hi, planos pra fora, solid) de cada brush opaco do mundo e de func_detail, menos as tampas; uma vez por VMF
     (as tampas que entram depois não são vizinhas de onde copiar material)."""
     from hammertools.core import geom
     if _paint_index[0] is not v:
         seal_ids = {vg.id for vg in v.vis_tree if vg.name == SEAL_VISGROUP}
         solids = [s for s in v.brushes if not s.visgroup_ids & seal_ids]
         solids += [s for e in v.by_class["func_detail"] for s in e.solids]
+        # brush só de hint/skip, clip, trigger etc. não tem face nem tapa nada: contado como vizinho, deixava em nodraw
+        # a face da tampa dentro dele (fresta com céu no pé da parede da delegacia do rp_surdonoso)
+        solids = [s for s in solids if not all(sd.mat.lower() in _UNSEEN for sd in s.sides)]
         _paint_index[:] = [v, [(*s.get_bbox(), [geom.outward(sd) for sd in s.sides], s) for s in solids]]
     return _paint_index[1]
 

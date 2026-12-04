@@ -2,8 +2,8 @@
 EchoHammer bake usa com `--regioes`) e de céu (o addon de céu do EchoRP lê de dentro do BSP). A primeira região da
 lista que contém o ponto vence, como nas regiões do minimapa do EchoRP; a faixa de transição mistura as vizinhas.
 
-Aqui: ler o arquivo, aplicar a escala de lightmap de cada região nas faces do build/ (antes do vbsp) e embutir o JSON
-no pakfile do BSP em `data_static/ht_regioes/<mapa>.json`."""
+Aqui: ler o arquivo, aplicar a escala de lightmap de cada região nas faces do build/ e criar as luzes de preenchimento
+dela (antes do vbsp) e embutir o JSON no pakfile do BSP em `data_static/ht_regioes/<mapa>.json`."""
 from __future__ import annotations
 
 import json
@@ -57,6 +57,23 @@ def apply_lightmapscale(v: VMF, data: dict) -> int:
                 sd.lightmap = best
                 changed += 1
     return changed
+
+
+def add_lights(v: VMF, data: dict) -> int:
+    """Luzes de preenchimento da região ("luz": {"luzes": [{"cor": [r, g, b], "brilho": n, "atenuacao": [constante,
+    linear, quadratica], "pontos": [[x, y, z], ...]}]}): viram `light` no build/, como se o mapper as tivesse posto, e
+    passam pelo vrad, pelo bake e pela luz dos modelos no jogo. O VMF do autor não muda. Devolve quantas criou."""
+    n = 0
+    for r in data.get("regioes", []):
+        for g in (r.get("luz") or {}).get("luzes") or []:
+            cor = g.get("cor", [255, 255, 255])
+            c, l, q = g.get("atenuacao", [0, 0, 1])
+            for p in g.get("pontos", []):
+                v.create_ent("light", origin=Vec(*p), _light=f"{cor[0]:g} {cor[1]:g} {cor[2]:g} {g.get('brilho', 100):g}",
+                             _lightHDR="-1 -1 -1 1", _lightscaleHDR="1",
+                             _constant_attn=f"{c:g}", _linear_attn=f"{l:g}", _quadratic_attn=f"{q:g}")
+                n += 1
+    return n
 
 
 def embed(bsp_path: Path, data: dict, map_name: str) -> str:

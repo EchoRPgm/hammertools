@@ -516,6 +516,10 @@ def autofix_build(out: Path, gamedir: Path | None, map_stem: str, log=print, v=N
         if n:
             total += n
             log(f"ht-vbsp: regiões: {n} face(s) com a escala de lightmap da região ({out.stem}.regioes.json)")
+        n = regioes.add_lights(v, reg)
+        if n:
+            total += n
+            log(f"ht-vbsp: regiões: {n} luz(es) de preenchimento ({out.stem}.regioes.json)")
     res = lint.Resources.from_game(str(gamedir), None, ()) if gamedir is not None else None
     if res is not None and res.read is not None:
         prefix = f"models/{autoprop.MODEL_DIR}/{autoprop.safe(map_stem)}/lm"

@@ -14,6 +14,18 @@ def _floor(v, x0, x1, scale=16):
     return s
 
 
+def test_luzes_da_regiao_viram_light():
+    v = VMF()
+    data = {"regioes": [{"nome": "R", "mins": [0, 0, 0], "maxs": [1, 1, 1], "luz": {"luzes": [
+        {"cor": [150, 175, 210], "brilho": 400, "atenuacao": [0, 1, 0], "pontos": [[10, 20, 30], [40, 50, 60]]},
+        {"pontos": [[1, 2, 3]]}]}}, {"nome": "sem luz", "mins": [0, 0, 0], "maxs": [1, 1, 1]}]}
+    assert regioes.add_lights(v, data) == 3
+    c, a, b = sorted(v.by_class["light"], key=lambda e: Vec.from_str(e["origin"]).x)
+    assert a["_light"] == "150 175 210 400" and Vec.from_str(b["origin"]) == Vec(40, 50, 60)
+    assert (a["_constant_attn"], a["_linear_attn"], a["_quadratic_attn"]) == ("0", "1", "0")
+    assert c["_light"] == "255 255 255 100" and c["_quadratic_attn"] == "1"
+
+
 def test_escala_da_regiao_so_diminui_e_vale_na_faixa():
     v = VMF()
     dentro = _floor(v, 0, 256)

@@ -174,8 +174,19 @@ def test_model_vmt_keeps_backslash_paths_literal():
     a = mats.model_vmt("custom_textures/txt_chao")
     b = mats.model_vmt("dunc_temp/vegas/w")
     assert '"$basetexture" "custom_textures/txt_chao"' in a
-    assert '"$basetexture" "dunc_temp/vegas/w"' in b and '"$bumpmap" "dunc_temp/vegas/w_n"' in b
+    assert '"$basetexture" "dunc_temp/vegas/w"' in b 
     assert "\t" not in a.replace('\t"$', '"$') and "\x0b" not in b
+
+
+def test_model_vmt_sem_bumpmap():
+    """Prop com $bumpmap não usa a luz por vértice assada: a calçada que virou prop ficava de outro tom e sem a
+    sombra do poste ao lado da face de lightmap (rp_surdonoso_w_new, 2659 -9641 -316)."""
+    res = FakeRes()
+    res.files["materials/c/p.vmt"] = (b'"LightmappedGeneric" { "$basetexture" "c/p" "$bumpmap" "c/p_normal" '
+                                      b'"$envmap" "env_cubemap" "$normalmapalphaenvmapmask" "1" }')
+    v = autoprop.Materials(res).model_vmt("c/p")
+    assert '"$basetexture" "c/p"' in v and '"$envmap"' in v
+    assert "$bumpmap" not in v and "$normalmapalphaenvmapmask" not in v
 
 
 def test_only_nodraw_among_tool_materials_goes_into_props():

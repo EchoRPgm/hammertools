@@ -190,16 +190,18 @@ class Materials:
         return wh
 
     def model_vmt(self, mat: str) -> str:
-        """VMT de modelo com a mesma aparência: lightmapped vira VertexLitGeneric, unlit continua unlit."""
+        """VMT de modelo com a mesma aparência: lightmapped vira VertexLitGeneric, unlit continua unlit. Sem $bumpmap:
+        prop_static com normal map não usa a luz por vértice assada (.vhv); o jogo o ilumina por igual a partir da
+        origem, e o pedaço que virou prop fica de outro tom e sem sombra ao lado da face de lightmap."""
         p = self.params(mat) or {}
         shader = "UnlitGeneric" if p.get("shader") == "unlitgeneric" else "VertexLitGeneric"
-        keep = ("$basetexture", "$bumpmap", "$surfaceprop", "$translucent", "$alphatest", "$alphatestreference",
+        keep = ("$basetexture", "$surfaceprop", "$translucent", "$alphatest", "$alphatestreference",
                 "$color", "$color2", "$envmap", "$envmapmask", "$envmaptint", "$basealphaenvmapmask",
-                "$normalmapalphaenvmapmask", "$selfillum", "$nocull", "$detail", "$detailscale", "$detailblendmode")
+                "$selfillum", "$nocull", "$detail", "$detailscale", "$detailblendmode")
         lines = [f'"{shader}"', "{"]
-        paths = {"$basetexture", "$bumpmap", "$envmapmask", "$detail"}
+        paths = {"$basetexture", "$envmapmask", "$detail"}
         for k in keep:
-            if k in p and not (shader == "UnlitGeneric" and k == "$bumpmap"):
+            if k in p:
                 v = p[k].replace("\\", "/") if k in paths else p[k]
                 lines.append(f'\t"{k}" "{v}"')
         lines.append("}")
